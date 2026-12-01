@@ -1,0 +1,18 @@
+[project]
+name = "combined"
+version = "1.0.0"
+description = "Import + overloading + structs together: a vector-math library."
+authors = []
+
+[language]
+version = "1.1"
+
+[build]
+entry = "src/main.nexa"
+target = "native"
+optimization = "release"
+output = "build"
+
+[dependencies]
+
+[dev-dependencies]

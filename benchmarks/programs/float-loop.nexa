@@ -1,0 +1,7 @@
+var x = 0.0
+var i = 0
+while i < 10000000 {
+    x = x + 1.5
+    i = i + 1
+}
+print(x)

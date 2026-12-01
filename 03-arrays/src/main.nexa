@@ -1,0 +1,29 @@
+let scores = [85, 92, 78, 95, 88]
+var total = 0
+var i = 0
+while i < len(scores) {
+    total = total + scores[i]
+    i = i + 1
+}
+print(total)
+print(len(scores))
+
+var nums = [5, 2, 8, 1, 9]
+var a = 0
+while a < len(nums) {
+    var b = 0
+    while b < len(nums) - 1 - a {
+        if nums[b] > nums[b + 1] {
+            var tmp = nums[b]
+            nums[b] = nums[b + 1]
+            nums[b + 1] = tmp
+        }
+        b = b + 1
+    }
+    a = a + 1
+}
+print(nums[0])
+print(nums[1])
+print(nums[2])
+print(nums[3])
+print(nums[4])

@@ -1,0 +1,18 @@
+[project]
+name = "arrays"
+version = "1.0.0"
+description = "Arrays: literals, indexing, len(), sum and a bubble sort."
+authors = []
+
+[language]
+version = "1.1"
+
+[build]
+entry = "src/main.nexa"
+target = "native"
+optimization = "release"
+output = "build"
+
+[dependencies]
+
+[dev-dependencies]

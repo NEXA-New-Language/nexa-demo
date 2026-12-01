@@ -1,0 +1,15 @@
+struct Point { x: Int, y: Int }
+
+action dist2(a, b) {
+    var dx = a.x - b.x
+    var dy = a.y - b.y
+    return dx * dx + dy * dy
+}
+
+var p = Point { x: 0, y: 0 }
+var v = Point { x: 3, y: 4 }
+p.x = p.x + v.x
+p.y = p.y + v.y
+print(p.x)
+print(p.y)
+print(dist2(p, Point { x: 0, y: 0 }))
