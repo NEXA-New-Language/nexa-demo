@@ -23,11 +23,11 @@ Expected output:
 
 ```
 5
-4
+4.0
 11
 22
 ```
 
-(The float result prints as `4` — NEXA prints whole-valued floats without a
+(The float result prints as `4.0` — whole-valued floats print with a
 decimal point. The `Float` overload still ran: it is the only one that can
 take `1.5, 2.5`.)
