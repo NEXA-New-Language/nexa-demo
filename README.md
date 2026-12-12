@@ -1,9 +1,9 @@
-# nexa-demo — NEXA v1.1 in action
+# nexa-demo — NEXA v1.6 in action
 
 **NEXA is a small, fast native language with a declarative UI.**
 No type annotations, no semicolons, no interpreter: `nexa build` compiles to
-native machine code for x86-64 Linux, ARM Linux, Windows x86-64, and Intel
-Mac. This repo proves it — eight small programs, every one verified against
+native machine code for x86-64 Linux, ARM Linux, Windows x86-64, Intel
+Mac, and Apple Silicon Mac. This repo proves it — eight small programs, every one verified against
 the real compiler, plus benchmarks measured on this machine.
 
 ## The demos
@@ -24,8 +24,8 @@ README saying what it proves and what output to expect.
 
 ## Run it
 
-Install NEXA 1.1.0 from the
-[release](https://github.com/NEXA-New-Language/nexa/releases/tag/v1.1.0)
+Install NEXA 1.6.0 from the
+[release](https://github.com/NEXA-New-Language/nexa/releases/tag/v1.6.0)
 (or `./install.sh` in the compiler repo), then:
 
 ```sh
