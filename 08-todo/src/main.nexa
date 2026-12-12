@@ -1,0 +1,167 @@
+// 08 — Todo: the UI 1.6 killer demo.
+// List rendering (ForEach), file persistence (save_text/load_text/split),
+// conditional rendering (if), Tabs navigation, Scroll, and styling
+// props in one small declarative app. Todos survive restarts in
+// todos.txt next to where you run it ("1|title" / "0|title" per line).
+
+struct Todo {
+    title: String,
+    done: Bool,
+}
+
+action load_todos() {
+    // An empty array literal cannot infer its element type yet, so
+    // start from one dummy element and remove it.
+    var todos = [Todo { title: "", done: false }]
+    remove_at(todos, 0)
+    let lines = split(load_text("todos.txt"), "\n")
+    var i = 0
+    while i < len(lines) {
+        let parts = split(lines[i], "|")
+        if len(parts) >= 2 {
+            var title = parts[1]
+            var j = 2
+            while j < len(parts) {
+                title = title + "|" + parts[j]
+                j = j + 1
+            }
+            append(todos, Todo { title: title, done: parts[0] == "1" })
+        }
+        i = i + 1
+    }
+    return todos
+}
+
+action save_todos(todos) {
+    var text = ""
+    var i = 0
+    while i < len(todos) {
+        if i > 0 {
+            text = text + "\n"
+        }
+        if todos[i].done {
+            text = text + "1|" + todos[i].title
+        } else {
+            text = text + "0|" + todos[i].title
+        }
+        i = i + 1
+    }
+    save_text("todos.txt", text)
+}
+
+action count_done(todos) {
+    var done = 0
+    var i = 0
+    while i < len(todos) {
+        if todos[i].done {
+            done = done + 1
+        }
+        i = i + 1
+    }
+    return done
+}
+
+app("Todo") {
+    state todos = load_todos()
+    state draft = ""
+    state screen = "List"
+
+    Window {
+        title("Todo")
+        size(440, 520)
+
+        Column {
+            spacing(10)
+            padding(16)
+
+            Text("Todo") {
+                color("#1E90FF")
+                font_size(28)
+                bold(true)
+            }
+
+            Tabs(screen, ["List", "Stats"])
+
+            if screen == "List" {
+                Row {
+                    spacing(8)
+                    TextField(draft) {
+                        on_change(value) { draft = value }
+                    }
+                    Button("Add") {
+                        background("#1E90FF")
+                        color("#FFFFFF")
+                        bold(true)
+                        on_click {
+                            if draft != "" {
+                                append(todos, Todo { title: draft, done: false })
+                                draft = ""
+                                save_todos(todos)
+                            }
+                        }
+                    }
+                }
+
+                if len(todos) == 0 {
+                    Text("No tasks yet. Add one above!") {
+                        color("#888888")
+                        font_size(16)
+                    }
+                } else {
+                    Scroll {
+                        height(300)
+                        Column {
+                            spacing(6)
+                            ForEach(todo, i in todos) {
+                                Row {
+                                    spacing(8)
+                                    if todo.done {
+                                        Text(todo.title) {
+                                            color("#999999")
+                                            font_size(18)
+                                        }
+                                    } else {
+                                        Text(todo.title) {
+                                            font_size(18)
+                                        }
+                                    }
+                                    Text(todo.done)
+                                    Button("Toggle " + todo.title) {
+                                        on_click {
+                                            todo.done = todo.done == false
+                                            save_todos(todos)
+                                        }
+                                    }
+                                    Button("Delete " + todo.title) {
+                                        color("#CC0000")
+                                        on_click {
+                                            remove_at(todos, i)
+                                            save_todos(todos)
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            } else if screen == "Stats" {
+                Text("Total tasks") {
+                    font_size(18)
+                    bold(true)
+                }
+                Text(len(todos)) {
+                    font_size(32)
+                    color("#1E90FF")
+                }
+                Text("Done") {
+                    font_size(18)
+                    bold(true)
+                }
+                Text(count_done(todos)) {
+                    font_size(32)
+                    color("#2EAA4F")
+                }
+            }
+        }
+    }
+}

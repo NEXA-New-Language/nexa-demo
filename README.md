@@ -3,7 +3,7 @@
 **NEXA is a small, fast native language with a declarative UI.**
 No type annotations, no semicolons, no interpreter: `nexa build` compiles to
 native machine code for x86-64 Linux, ARM Linux, Windows x86-64, and Intel
-Mac. This repo proves it — seven small programs, every one verified against
+Mac. This repo proves it — eight small programs, every one verified against
 the real compiler, plus benchmarks measured on this machine.
 
 ## The demos
@@ -17,6 +17,7 @@ the real compiler, plus benchmarks measured on this machine.
 | [05-ui-counter](05-ui-counter/) | Declarative UI: state, text, buttons — a counter app |
 | [06-ui-calculator](06-ui-calculator/) | Declarative UI: a working calculator (7+8=15, 9*6=54, 5/0=0) |
 | [07-combined](07-combined/) | Import + overloading + structs together: a vector-math library |
+| [08-todo](08-todo/) | UI 1.6 killer demo: persistent todo app — list, tabs, scroll, styling (needs a UI 1.6 build) |
 
 Each demo is its own NEXA project (`nexa.toml` + `src/main.nexa`) with a short
 README saying what it proves and what output to expect.

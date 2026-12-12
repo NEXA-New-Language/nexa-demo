@@ -1,0 +1,18 @@
+[project]
+name = "todo"
+version = "1.0.0"
+description = "Declarative UI 1.6: a persistent todo app (list, tabs, scroll, styling)."
+authors = []
+
+[language]
+version = "1.1"
+
+[build]
+entry = "src/main.nexa"
+target = "native"
+optimization = "release"
+output = "build"
+
+[dependencies]
+
+[dev-dependencies]
