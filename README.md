@@ -64,4 +64,4 @@ fib and the float loop.)
 - [NEXA-Grammar.doc](https://github.com/NEXA-New-Language/NEXA-Grammar.doc) — the grammar, taught step by step
 - [NEXA Studio](https://github.com/NEXA-New-Language/NEXA-Studio) — the IDE
 - [Ncode](https://github.com/NEXA-New-Language/Ncode) — AI translation between NEXA and other languages
-- [Website](https://nexa-new-language.github.io/NEXA-New-Language/) — the official site
+- [Website](https://nexa-new-language.github.io/) — the official site
