@@ -5,7 +5,7 @@ tricks: 2,692,537 calls.
 
 ```sh
 cd 02-fibonacci
-nexa run
+ilico run
 ```
 
 Proves: actions with return values, recursion, and native speed. `fib(30)`

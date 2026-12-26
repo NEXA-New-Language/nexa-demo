@@ -5,13 +5,13 @@ declarative UI blocks and NEXA state. No event-loop code in sight.
 
 ```sh
 cd 06-ui-calculator
-nexa run
+ilico run
 ```
 
 Headless check (`NEXA_UI_HEADLESS=1`), feed it button presses on stdin:
 
 ```sh
-printf 'click 7\nclick +\nclick 8\nclick =\nquit\n' | NEXA_UI_HEADLESS=1 nexa run
+printf 'click 7\nclick +\nclick 8\nclick =\nquit\n' | NEXA_UI_HEADLESS=1 ilico run
 ```
 
 Proves: a real, stateful app in NEXA's UI syntax — `Row` layout, four

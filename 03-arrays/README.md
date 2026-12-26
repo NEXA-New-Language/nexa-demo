@@ -4,7 +4,7 @@ Array literals, indexing, `len()`, element writes — a sum and a bubble sort.
 
 ```sh
 cd 03-arrays
-nexa run
+ilico run
 ```
 
 Proves: `[1, 2, 3]` literals with a uniform element type, `a[i]` reads and

@@ -5,7 +5,7 @@ by a velocity vector, then measure the squared distance from the origin.
 
 ```sh
 cd 04-structs
-nexa run
+ilico run
 ```
 
 Proves: `struct Point { x: Int, y: Int }`, struct literals, field read/write,

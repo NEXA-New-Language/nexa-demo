@@ -1,10 +1,11 @@
-# nexa-demo — NEXA v1.7 in action
+# nexa-demo — NEXA v2.0 in action
 
 **NEXA is a small, fast native language with a declarative UI.**
-No type annotations, no semicolons, no interpreter: `nexa build` compiles to
+No type annotations, no semicolons, no interpreter: `ilico build` compiles to
 native machine code for x86-64 Linux, ARM Linux, Windows x86-64, Intel
-Mac, and Apple Silicon Mac. This repo proves it — eight small programs, every one verified against
-the real compiler, plus benchmarks measured on this machine.
+Mac, and Apple Silicon Mac. This repo proves it — eight small programs,
+plus benchmarks measured on this machine (the benchmark numbers below are
+historical, measured with nexa 1.1.0).
 
 ## The demos
 
@@ -17,20 +18,20 @@ the real compiler, plus benchmarks measured on this machine.
 | [05-ui-counter](05-ui-counter/) | Declarative UI: state, text, buttons — a counter app |
 | [06-ui-calculator](06-ui-calculator/) | Declarative UI: a working calculator (7+8=15, 9*6=54, 5/0=0) |
 | [07-combined](07-combined/) | Import + overloading + structs together: a vector-math library |
-| [08-todo](08-todo/) | UI 1.6 killer demo: persistent todo app — list, tabs, scroll, styling (needs a UI 1.6 build) |
+| [08-todo](08-todo/) | UI 1.6 killer demo: persistent todo app — list, tabs, scroll, styling |
 
-Each demo is its own NEXA project (`nexa.toml` + `src/main.nexa`) with a short
+Each demo is its own NEXA project (`ilico.toml` + `src/main.nexa`) with a short
 README saying what it proves and what output to expect.
 
 ## Run it
 
-Install NEXA 1.7.0 from the
-[release](https://github.com/NEXA-New-Language/nexa/releases/tag/v1.7.0)
+Install ilico 2.0.0 (the NEXA build/package tool) from the
+[release](https://github.com/NEXA-New-Language/nexa/releases/tag/v2.0.0)
 (or `./install.sh` in the compiler repo), then:
 
 ```sh
 cd 02-fibonacci
-nexa run
+ilico run
 ```
 
 UI demos open a real window where GTK is available. Headless, they read
@@ -59,7 +60,7 @@ fib and the float loop.)
 
 ## The NEXA family
 
-- [nexa](https://github.com/NEXA-New-Language/nexa) — the compiler
+- [nexa](https://github.com/NEXA-New-Language/nexa) — the compiler repo (the tool is `ilico` since v2.0.0; v1.x users: rename `nexa.toml` to `ilico.toml`, there is no `nexa` command in v2)
 - [NEXA-org](https://github.com/NEXA-New-Language/NEXA-org) — docs and language spec
 - [NEXA-Grammar.doc](https://github.com/NEXA-New-Language/NEXA-Grammar.doc) — the grammar, taught step by step
 - [NEXA Studio](https://github.com/NEXA-New-Language/NEXA-Studio) — the IDE

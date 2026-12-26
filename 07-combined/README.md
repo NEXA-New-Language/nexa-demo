@@ -7,7 +7,7 @@ most specific overload.
 
 ```sh
 cd 07-combined
-nexa run
+ilico run
 ```
 
 Proves: `import "vec.nexa"` (relative import, merged into one program),
