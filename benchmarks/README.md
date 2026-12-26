@@ -1,7 +1,7 @@
 # Benchmarks
 
 `run-benchmarks.py` builds the NEXA demo programs once with
-`nexa build --release`, then times the built binaries against equivalent
+`ilico build --release`, then times the built binaries against equivalent
 Python programs. Best of 5 runs each, full process time (including
 interpreter/startup). The script also verifies the NEXA and Python outputs
 match before timing, and fails loudly if they don't.
@@ -10,7 +10,7 @@ match before timing, and fails loudly if they don't.
 python3 run-benchmarks.py
 ```
 
-## Measured results (nexa 1.1.0, this machine, best of 5)
+## Measured results (historical: nexa 1.1.0, this machine, best of 5)
 
 | Benchmark | NEXA | Python | NEXA faster by |
 |-----------|------|--------|----------------|

@@ -5,7 +5,7 @@ file. Everything below was impossible in UI 1.0.
 
 ```sh
 cd 08-todo
-nexa run
+ilico run
 ```
 
 Type a task, click **Add**, toggle it done, delete it, switch to the
@@ -15,7 +15,7 @@ Type a task, click **Add**, toggle it done, delete it, switch to the
 Headless (CI, or `NEXA_UI_HEADLESS=1`), it reads commands from stdin:
 
 ```sh
-NEXA_UI_HEADLESS=1 nexa run <<EOF
+NEXA_UI_HEADLESS=1 ilico run <<EOF
 type draft Buy milk
 click Add
 type draft Write code

@@ -5,14 +5,14 @@ wiring, no layout code.
 
 ```sh
 cd 05-ui-counter
-nexa run
+ilico run
 ```
 
 On a machine with GTK it opens a real window. Headless (CI, or
 `NEXA_UI_HEADLESS=1`), it reads commands from stdin:
 
 ```sh
-NEXA_UI_HEADLESS=1 nexa run <<EOF
+NEXA_UI_HEADLESS=1 ilico run <<EOF
 click Increment
 click Increment
 click Reset
